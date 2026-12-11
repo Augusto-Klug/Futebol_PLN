@@ -19,7 +19,7 @@ O **FutebolSentimentos** investiga manifestações públicas de torcedores em v�
 ## Pôster Científico Digital (Modalidade A — Mostra Virtual)
 
 - **Página do Pôster Digital no repositório:** [`docs/index.html`](docs/index.html)
-- **Publicação (GitHub Pages):** o endereço esperado para o remoto atual é `https://augusto-klug.github.io/Futebol_PLN/`, que retornou **HTTP 404** na verificação de 10/12/2026. Após enviar os arquivos ao GitHub, ative `Settings → Pages → Branch: main / folder: /docs` e confirme a URL indicada pelo GitHub antes de registrá-la como link público ativo.
+- **Pôster publicado (GitHub Pages):** [https://augusto-klug.github.io/Futebol_PLN/](https://augusto-klug.github.io/Futebol_PLN/).
 
 Para visualizar localmente, basta abrir `docs/index.html` diretamente no navegador (não requer servidor para leitura dos dados em `docs/data/resultados_experimento_u4.js`).
 
