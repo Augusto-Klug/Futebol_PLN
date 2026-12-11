@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutebolSentimentos — Pôster Científico Digital | Mostra Virtual de PLN (FURB 2026/2)</title>
+  <meta name="description" content="Pôster científico digital do projeto FutebolSentimentos: análise de sentimentos em comentários de Palmeiras e Internacional com representações vetoriais, BERTimbau e Prompt Engineering estruturado no Jev." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>FutebolSentimentos · Mostra Virtual de PLN (FURB)</span>
+      </div>
+      <nav class="nav-links" aria-label="Seções do pôster">
+        <a href="#introducao">1. Introdução &amp; Objetivos</a>
+        <a href="#metodologia">2. Dados &amp; Metodologia</a>
+        <a href="#quadro-u4">3. Quadro PLN Avançado</a>
+        <a href="#resultados-anteriores">4. Resultados U2–U3</a>
+        <a href="#experimento-jev">5. Experimento Jev (U4)</a>
+        <a href="#discussao">6. Discussão Crítica</a>
+        <a href="#conclusoes">7. Conclusões &amp; Ficha Técnica</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="poster-container">
+    <!-- 1. TÍTULO E AUTORES -->
+    <section class="poster-hero" aria-labelledby="titulo-principal">
+      <div class="hero-badges">
+        <span class="badge badge-blue">Modalidade A · Pôster Científico Digital</span>
+        <span class="badge badge-green">Palmeiras (1.623 comentários)</span>
+        <span class="badge badge-red">Internacional (1.385 comentários)</span>
+        <span class="badge badge-amber">Prompt Engineering &amp; Saídas Estruturadas (Jev)</span>
+      </div>
+
+      <h1 id="titulo-principal" class="poster-title">
+        FutebolSentimentos: Representações Vetoriais e <em>Prompt Engineering</em> com Saídas Estruturadas na Análise de Sentimentos de Torcedores
+      </h1>
+      <p class="poster-subtitle">
+        Investigação empírica sobre 3.008 comentários públicos de canais oficiais no YouTube, integrando coleta automatizada (.NET 10),
+        representações clássicas e contextuais (BoW, TF-IDF, Word2Vec, BERTimbau) e decisão estruturada com probabilidades no Jev (TypeSafe).
+      </p>
+
+      <div class="hero-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Autores</span>
+          <span class="meta-value">Lucas Elias Parisotto &amp; Augusto Klug de Abreu</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Instituição &amp; Curso</span>
+          <span class="meta-value">FURB · Centro de Ciências Exatas e Naturais · Ciência da Computação</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Disciplina &amp; Etapa</span>
+          <span class="meta-value">Processamento de Linguagem Natural (2026/2) · Unidade 4</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Abordagem Avançada Principal</span>
+          <span class="meta-value">Comparação controlada de prompts e saídas estruturadas (Jev)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA SINTÉTICA DE INDICADORES REAIS -->
+    <section class="kpi-grid" aria-label="Indicadores principais da base e dos experimentos">
+      <div class="kpi-card">
+        <span class="kpi-value">3.008</span>
+        <span class="kpi-label">Comentários Válidos</span>
+        <span class="kpi-sub">25 vídeos oficiais (3.009 coletados, 1 vazio)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">4 + Jev</span>
+        <span class="kpi-label">Representações &amp; Modelos</span>
+        <span class="kpi-sub">BoW, TF-IDF (5.054), Word2Vec (100d), BERTimbau (768d)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">1.388</span>
+        <span class="kpi-label">Menções de Entidades</span>
+        <span class="kpi-sub">Em 1.007 comentários + 72 relações explícitas</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">89,0%</span>
+        <span class="kpi-label">Concordância Jev (U3)</span>
+        <span class="kpi-sub">F1 Macro 0,597 vs. 0,460 (BoW) e 0,445 (TF-IDF)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">87,4% × 37,1%</span>
+        <span class="kpi-label">Confiança U3: Acertos × Erros</span>
+        <span class="kpi-sub">Forte sinal de incerteza útil para triagem humana</span>
+      </div>
+    </section>
+
+    <!-- 2 & 3. INTRODUÇÃO E OBJETIVOS -->
+    <section id="introducao" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seções 2 e 3 do Pôster</span>
+          <h2 class="section-title">Introdução, Problema Investigado e Objetivos</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Contextualização e Desafio Linguístico</h3>
+          <p>
+            Canais oficiais de clubes de futebol no YouTube concentram milhares de reações imediatas após jogos, contratações, coletivas e homenagens.
+            Compreender sistematicamente essas manifestações interessa à gestão esportiva, comunicação institucional e estudos do discurso digital em português brasileiro.
+          </p>
+          <p>
+            Contudo, comentários de torcida desafiam pipelines tradicionais de PLN: combinam <strong>gírias elogiosas com léxico agressivo</strong>
+            (ex.: <em>"Lito é foda 😭😭😭"</em>, <em>"Aqui é Palmeiras porra"</em>), <strong>ironia depreciativa</strong> contra dirigentes,
+            <strong>mensagens mistas</strong> (elogio ao time seguido de cobrança tática) e <strong>emojis ambíguos</strong> em que choro expressa orgulho ou solidariedade, e não opinião negativa.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Objetivos do Projeto (Unidade 1 → Unidade 4)</h3>
+          <ul class="clean-list">
+            <li>
+              <strong>Objetivo Original (Unidade 1):</strong> Construir uma solução de coleta automatizada de comentários em perfis oficiais de
+              <strong>Internacional</strong> e <strong>Palmeiras</strong> e desenvolver um classificador assertivo de sentimentos capaz de distinguir polaridades positivas, neutras e negativas.
+            </li>
+            <li>
+              <strong>Consolidação Intermediária (Unidades 2–3):</strong> Comparar representações baseadas em frequência (BoW, TF-IDF) e embeddings (Word2Vec, BERTimbau) em tarefas de clusterização, busca semântica, classificação supervisionada, NER e extração de relações.
+            </li>
+            <li>
+              <strong>Objetivo Experimental Final (Unidade 4):</strong> Avaliar de forma controlada o impacto de <em>prompt engineering</em> com saídas estruturadas na classificação de sentimento pelo modelo <strong>Jev</strong>.
+            </li>
+          </ul>
+          <div class="research-question">
+            Pergunta do Experimento: "Como as instruções fornecidas ao Jev (prompt simples vs. prompt contextualizado ao domínio futebolístico) influenciam a classificação estruturada de sentimento dos comentários de futebol?"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DADOS E METODOLOGIA -->
+    <section id="metodologia" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seção 4 do Pôster</span>
+          <h2 class="section-title">Dados, Coleta Automatizada e Metodologia de PLN</h2>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.15rem;">
+        <div class="card">
+          <h3>Base Textual e Arquitetura de Coleta</h3>
+          <p>
+            Os dados foram coletados por um backend próprio desenvolvido em <strong>.NET 10 (ASP.NET Core Web API) + Entity Framework Core + PostgreSQL 16</strong>,
+            integrado à <strong>YouTube Data API v3</strong> com controle diário de cota (<code>YouTubeQuotaTracker</code>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Volume bruto exportado:</strong> <code>3.009</code> registros distribuídos em <code>25</code> vídeos oficiais.</li>
+            <li><strong>Base limpa utilizável:</strong> <code>3.008</code> comentários após remoção de 1 comentário vazio (<code>109</code> ocorrências marcadas como texto repetido/grito recorrente de torcida).</li>
+            <li><strong>Divisão por clube:</strong> <strong>Palmeiras</strong> com <code>1.623</code> comentários válidos (54,0%) e <strong>Internacional</strong> com <code>1.385</code> comentários válidos (46,0%).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Estratégia Dual de Pré-processamento</h3>
+          <p>
+            Uma decisão metodológica central do projeto foi separar o pré-processamento conforme a natureza de cada modelo, evitando destruir pistas cruciais de sentimento:
+          </p>
+          <ul class="clean-list">
+            <li>
+              <strong><code>texto_preparado</code> (para BoW, TF-IDF e Word2Vec):</strong> decodificação HTML, normalização em minúsculas, tokenização NLTK, remoção de <em>stopwords</em> em português e lematização com <code>spaCy (pt_core_news_sm)</code>.
+            </li>
+            <li>
+              <strong><code>texto_limpo</code> (para BERTimbau e Jev):</strong> higienização apenas de espaços/quebras excessivas, <strong>preservando negações (<em>"não"</em>), pontuação expressiva, caixa e emojis Unicode</strong>, essenciais para interpretar polaridade e emoção.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipeline-flow" aria-label="Fluxo metodológico do projeto">
+        <div class="pipe-step">
+          <span class="pipe-num">Etapa 1 · Coleta</span>
+          <h4>YouTube API (.NET 10)</h4>
+          <p>Extração paginada de vídeos, metadados, curtidas e comentários em PostgreSQL e CSV.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">Etapa 2 · Preparação</span>
+          <h4>Limpeza &amp; Lematização</h4>
+          <p>NLTK + spaCy PT gerando trilhas separadas (<code>texto_preparado</code> vs. <code>texto_limpo</code>).</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">Etapa 3 · Vetorização</span>
+          <h4>Contagem &amp; Embeddings</h4>
+          <p>BoW/TF-IDF (5.054 termos), Word2Vec Skip-gram (100d) e BERTimbau (768d).</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">Etapa 4 · Tarefas U3</span>
+          <h4>Clusters, Busca &amp; NER</h4>
+          <p>K-Means, ranking por cosseno top-5, Regressão Logística, entidades e relações.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">Etapa 5 · Unidade 4</span>
+          <h4>Experimento Jev</h4>
+          <p>Prompt 1 (Simples) × Prompt 2 (Contextualizado) com saída estruturada <code>Choice</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1 DO EDITAL: QUADRO DE TÉCNICAS AVANÇADAS -->
+    <section id="quadro-u4" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Item 1 Obrigatório do Enunciado</span>
+          <h2 class="section-title">Quadro de Aplicação de Técnicas Avançadas de PLN</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Tecnologia ou abordagem</th>
+              <th style="width:16%;">Utilizada?</th>
+              <th>Aplicação no projeto ou justificativa metodológica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LLMs e modelos de linguagem</strong></td>
+              <td><span class="pill pill-positivo">(X) Sim</span></td>
+              <td>Uso do serviço <strong>Jev (TypeSafe API · <code>jev-latest</code>)</strong> para decisão estruturada de sentimento em comentários de futebol, além do modelo transformer pré-treinado <strong>BERTimbau (<code>neuralmind/bert-base-portuguese-cased</code>)</strong> para representação contextual de 768 dimensões.</td>
+            </tr>
+            <tr>
+              <td><strong>Prompt engineering e saídas estruturadas</strong></td>
+              <td><span class="pill pill-positivo">(X) Sim · Principal</span></td>
+              <td><strong>Abordagem avançada central da Unidade 4:</strong> experimento controlado comparando duas instruções (<em>Prompt 1 — Simples</em> vs. <em>Prompt 2 — Contextualizado ao futebol</em>) sobre os mesmos comentários, retornando objeto estruturado (<code>Choice</code>) com classe escolhida, probabilidades por classe e índice de confiança.</td>
+            </tr>
+            <tr>
+              <td><strong>RAG e recuperação de informações</strong></td>
+              <td><span class="pill pill-neutro">(X) Sim (Recuperação) / Não (RAG)</span></td>
+              <td><strong>Recuperação de informações realizada:</strong> busca por similaridade de cosseno (top-3 e top-5) comparando BoW, TF-IDF, Word2Vec e BERTimbau nos 3.008 comentários. <strong>RAG completo não implementado:</strong> não há etapa gerativa sintetizando respostas ancoradas nos trechos recuperados.</td>
+            </tr>
+            <tr>
+              <td><strong>Agentes e integração com ferramentas</strong></td>
+              <td><span class="pill pill-negativo">(X) Não</span></td>
+              <td>A avaliação controlada entre prompts e classificadores opera em pipeline determinístico em lote, não demandando um agente autônomo que decida chamadas de ferramentas em múltiplas etapas.</td>
+            </tr>
+            <tr>
+              <td><strong>Modelos locais ou quantizados</strong></td>
+              <td><span class="pill pill-neutro">(X) Sim (Execução no Colab, sem quantização)</span></td>
+              <td>Os modelos <code>BERTimbau</code>, <code>Word2Vec</code>, <code>spaCy pt_core_news_sm</code> e os classificadores lineares foram executados diretamente em ambiente de notebook (Google Colab em precisão padrão), sem aplicação de quantização de pesos.</td>
+            </tr>
+            <tr>
+              <td><strong>Processamento multimodal (texto, imagem, áudio)</strong></td>
+              <td><span class="pill pill-negativo">(X) Não</span></td>
+              <td>O escopo analítico concentra-se nos comentários textuais (incluindo emojis codificados como caracteres Unicode) e metadados estruturados dos vídeos, sem transcrição de áudio ou visão computacional.</td>
+            </tr>
+            <tr>
+              <td><strong>Outras técnicas avançadas de PLN</strong></td>
+              <td><span class="pill pill-positivo">(X) Sim</span></td>
+              <td>Embeddings contextuais densos com <em>mean pooling</em> no BERTimbau, Reconhecimento de Entidades Nomeadas híbrido (<code>spaCy</code> + <code>PhraseMatcher</code> com léxico do futebol brasileiro) e extração de relações explícitas baseada em padrões sintático-lexicais.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5A. RESULTADOS CONSOLIDADOS DAS UNIDADES ANTERIORES -->
+    <section id="resultados-anteriores" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seção 5 do Pôster · Parte I</span>
+          <h2 class="section-title">Resultados Consolidados das Etapas Anteriores (Unidades 2 e 3)</h2>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <!-- Clusters & Silhouette -->
+        <div class="card">
+          <h3>Clusterização Não Supervisionada (K-Means, k = 4)</h3>
+          <p>
+            Nos 3.008 comentários, embeddings densos elevaram substancialmente a coesão/separação medida pelo <em>Silhouette de cosseno</em> frente à matriz esparsa TF-IDF, embora ainda com sobreposição temática natural em comentários curtos:
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span>TF-IDF (5.054d)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:5.2%;background:var(--amber);"></div></div>
+              <span class="num mono">0,0099</span>
+            </div>
+            <div class="bar-row">
+              <span>Word2Vec (100d)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:86.2%;background:var(--accent);"></div></div>
+              <span class="num mono">0,1724</span>
+            </div>
+            <div class="bar-row">
+              <span>BERTimbau (768d)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:94.6%;background:var(--palmeiras);"></div></div>
+              <span class="num mono">0,1891</span>
+            </div>
+          </div>
+          <p style="margin-top:0.8rem;font-size:0.84rem;color:var(--text-muted);">
+            <strong>Achado crítico:</strong> No TF-IDF (<code>140 / 92 / 589 / 2.187</code> itens), um único cluster concentrou <strong>72,7%</strong> da base, enquanto outro isolou gritos lexicais (<em>"Avanti Palestra"</em>). No Word2Vec, um cluster (169 itens) agrupou comentários compostos apenas por emojis (<code>🤍💚</code>, <code>🐷💚</code>). Logo, clusters não equivalem a classes de sentimento.
+          </p>
+        </div>
+
+        <!-- Classificação Supervisionada & NER -->
+        <div class="card">
+          <h3>Classificação Supervisionada (3-Fold CV) + NER e Relações</h3>
+          <p>
+            Na amostra de 100 comentários de referência (<code>86 positivos, 8 neutros, 6 negativos</code>), um preditor trivial majoritário já atinge <strong>86,0% de acurácia</strong>, tornando o <strong>F1 Macro</strong> a métrica decisiva:
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span>BoW + LogReg</span>
+              <div class="bar-track"><div class="bar-fill" style="width:46.0%;background:#64748b;"></div></div>
+              <span class="num mono">F1 0,460</span>
+            </div>
+            <div class="bar-row">
+              <span>TF-IDF + LogReg</span>
+              <div class="bar-track"><div class="bar-fill" style="width:44.5%;background:var(--amber);"></div></div>
+              <span class="num mono">F1 0,445</span>
+            </div>
+            <div class="bar-row">
+              <span>Jev Zero-Shot (U3)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:59.7%;background:var(--palmeiras);"></div></div>
+              <span class="num mono">F1 0,597</span>
+            </div>
+          </div>
+          <ul class="clean-list" style="margin-top:0.75rem;">
+            <li><strong>NER de domínio:</strong> <code>1.388</code> menções extraídas em <code>1.007</code> comentários (<code>1.155</code> clubes, <code>119</code> personalidades como Abel Ferreira/Abel Braga, <code>114</code> competições como Libertadores).</li>
+            <li><strong>Extração de relações explícitas:</strong> <code>72</code> ocorrências em <code>68</code> comentários (34 parabenizações, 18 agradecimentos, 9 declarações de torcida, 6 apoios a clube, 3 pedidos de saída e 2 votos de força).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Figuras Reais do Notebook -->
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <figure class="figure-card">
+          <img src="assets/clusters_tfidf_svd.png" alt="Gráfico de dispersão TruncatedSVD dos quatro clusters K-Means na representação TF-IDF sobre 3.008 comentários" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figura 1 (Execução Real Colab):</strong> Projeção 2D via <code>TruncatedSVD</code> dos 4 clusters K-Means na matriz TF-IDF (3.008 × 5.054), evidenciando alta concentração central e separação de expressões recorrentes de torcida.
+          </figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="assets/embeddings_pca_w2v_bert.png" alt="Projeções PCA 2D comparando os agrupamentos em Word2Vec e BERTimbau nos 3.008 comentários" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figura 2 (Execução Real Colab):</strong> Projeção 2D via <code>PCA</code> dos vetores densos em <code>Word2Vec</code> (100d) e <code>BERTimbau</code> (768d), com distribuição geométrica mais contínua e melhor coesão angular.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Busca Semântica Comparativa -->
+      <div class="card">
+        <h3>Avaliação de Recuperação de Informações — Consulta: <code>"força Lito Deus vai te curar"</code></h3>
+        <p style="margin-bottom:0.85rem;">
+          Comparação real dos 5 comentários mais próximos por similaridade de cosseno nos 3.008 registros. Alterne entre as representações para inspecionar acertos e falhas características:
+        </p>
+        <div class="search-tabs" role="tablist" aria-label="Representações na busca semântica">
+          <button type="button" class="filter-btn" data-search-tab="bow">BoW</button>
+          <button type="button" class="filter-btn" data-search-tab="tfidf">TF-IDF</button>
+          <button type="button" class="filter-btn" data-search-tab="word2vec">Word2Vec</button>
+          <button type="button" class="filter-btn active" data-search-tab="bert">BERTimbau</button>
+        </div>
+        <div id="search-results-panel"></div>
+      </div>
+    </section>
+
+    <!-- 5B. EXPERIMENTO AVANÇADO DA UNIDADE 4 COM JEV -->
+    <section id="experimento-jev" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seção 5 do Pôster · Parte II (Experimento Avançado Unidade 4)</span>
+          <h2 class="section-title">Experimento Controlado: <em>Prompt Engineering</em> e Saídas Estruturadas no Jev</h2>
+        </div>
+      </div>
+
+      <div class="sync-bar">
+        <p id="exp-status-text">Carregando dados experimentais...</p>
+        <label class="btn-upload">
+          <span>📂 Carregar JSON/JS do Colab</span>
+          <input id="colab-file-input" type="file" accept=".json,.js" style="display:none;" />
+        </label>
+      </div>
+
+      <!-- Definição Lado a Lado dos Dois Prompts -->
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div class="card">
+          <h3>Condição A — Prompt 1 (Instrução Simples)</h3>
+          <p>Formula apenas a tarefa básica de classificação ternária, testando o comportamento padrão do Jev sem contextualização pragmática do futebol.</p>
+          <div id="prompt1-content"></div>
+        </div>
+        <div class="card">
+          <h3>Condição B — Prompt 2 (Instrução Contextualizada)</h3>
+          <p>Explicita convenções do discurso de torcedores brasileiros (gírias de exaltação, choro solidário, redenção de jogadores e comentários mistos/descritivos).</p>
+          <div id="prompt2-content"></div>
+        </div>
+      </div>
+
+      <!-- Tabela Comparativa de Métricas -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3>Desempenho Comparativo na Mesma Amostra (Saída Estruturada <code>Choice</code>: Positivo / Neutro / Negativo)</h3>
+        <p style="margin-bottom:0.8rem;font-size:0.86rem;color:var(--text-muted);">
+          Nota metodológica: a confiança reportada corresponde à estimativa probabilística retornada pelo serviço Jev, <strong>não significando garantia de acerto</strong>. Ainda assim, na referência U3, a confiança média caiu de <strong>87,4% nos acertos</strong> para <strong>37,1% nos erros</strong>, demonstrando alto valor prático para revisão humana assistida.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Condição / Prompt no Jev</th>
+                <th class="num">Acurácia</th>
+                <th class="num">F1 Macro</th>
+                <th class="num">F1 Pond.</th>
+                <th class="num">F1 Pos. (86)</th>
+                <th class="num">F1 Neu. (8)</th>
+                <th class="num">F1 Neg. (6)</th>
+                <th class="num">Conf. Acertos</th>
+                <th class="num">Conf. Erros</th>
+              </tr>
+            </thead>
+            <tbody id="u4-metrics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matrizes de Confusão Lado a Lado -->
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="card" id="cm-u3"></div>
+        <div class="card" id="cm-p1"></div>
+        <div class="card" id="cm-p2"></div>
+      </div>
+
+      <!-- Explorador Interativo de Exemplos Reais -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          <h3>Inspeção Qualitativa de Comentários Reais, Erros e Ambiguidades</h3>
+          <span id="explorer-count" style="font-size:0.8rem;color:var(--text-muted);"></span>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtros de comentários da amostra">
+          <button type="button" class="filter-btn active" data-exp-filter="divergencias">Divergências / Erros</button>
+          <button type="button" class="filter-btn" data-exp-filter="p1_vs_p2">Prompt 1 ≠ Prompt 2</button>
+          <button type="button" class="filter-btn" data-exp-filter="baixa_conf">Baixa Confiança (&lt; 60%)</button>
+          <button type="button" class="filter-btn" data-exp-filter="neutro_negativo">Classes Minoritárias (Neutro/Negativo)</button>
+          <button type="button" class="filter-btn" data-exp-filter="internacional">Internacional</button>
+          <button type="button" class="filter-btn" data-exp-filter="todos">Todos (Amostra)</button>
+        </div>
+        <div id="comments-explorer-grid" class="comments-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. DISCUSSÃO CRÍTICA (6 PERGUNTAS OBRIGATÓRIAS DO ITEM 3 DO EDITAL) -->
+    <section id="discussao" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seção 6 do Pôster &amp; Item 3 Obrigatório do Enunciado</span>
+          <h2 class="section-title">Avaliação Crítica e Interpretação dos Resultados</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Comparação concluída: Prompt 1 × Prompt 2</h3>
+        <p>
+          Foram obtidas <strong>200 previsões válidas</strong> no <code>jev-1.14.0</code>, sobre os mesmos 100 comentários.
+          O Prompt 1 alcançou <strong>85,0% de acurácia</strong> e <strong>F1 Macro 0,4972</strong>; o Prompt 2 alcançou
+          <strong>95,0%</strong> e <strong>0,8623</strong>, respectivamente: ganho de <strong>10 pontos percentuais</strong> em acurácia.
+          O F1 passou de <strong>0,9461 para 0,9714 (positivo)</strong>, de <strong>0,0000 para 0,6154 (neutro)</strong> e de
+          <strong>0,5455 para 1,0000 (negativo)</strong>. A referência U3 permanece separada: acurácia de 89,0% e F1 Macro de 0,5969.
+        </p>
+        <p>
+          Os prompts concordaram em <strong>86 de 100 itens (86,0%)</strong>. Nas 14 divergências, somente o Prompt 2 acertou em
+          <strong>11 casos</strong>, somente o Prompt 1 em <strong>1</strong>, e ambos erraram em <strong>2</strong>.
+          O Prompt 2 reconheceu 4 dos 8 neutros, contra nenhum no Prompt 1, e manteve os 6 negativos corretos, eliminando os 10 falsos positivos negativos do Prompt 1.
+          Ainda assim, classificou 4 neutros como positivos. O F1 perfeito de negativo se refere a apenas 6 exemplos e não demonstra generalização.
+        </p>
+        <h3>Exemplos reais auditados</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comentário</th><th>Referência manual</th><th>Prompt 1</th><th>Prompt 2</th><th>Interpretação</th></tr></thead>
+            <tbody>
+              <tr><td>“Lito é foda 😭😭😭”</td><td>positivo</td><td>negativo</td><td>positivo</td><td>O Prompt 2 acertou a exaltação com palavrão e choro solidário.</td></tr>
+              <tr><td>“Que emoção 💚”</td><td>positivo</td><td>positivo</td><td>neutro</td><td>Único caso em que o Prompt 1 acertou e o Prompt 2 errou.</td></tr>
+              <tr><td>“Fila pra pedir desculpas pro Flaco, eu critiquei tanto esse cara hahaha”</td><td>positivo</td><td>positivo</td><td>positivo</td><td>Ambos acertaram a redenção bem-humorada; a confiança foi de 9,0% no P1 e 100,0% no P2.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Os resultados favorecem a contextualização <strong>nesta amostra exploratória</strong>. As instruções foram elaboradas a partir de fenômenos já observados nela;
+          uma avaliação em amostra independente e com revisão humana cega é necessária para testar a generalização.
+        </p>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card">
+          <span class="qa-num">Questão 1 · Objetivos Iniciais</span>
+          <h3>Em que medida os objetivos inicialmente propostos foram alcançados?</h3>
+          <p>
+            O objetivo central da Unidade 1 — coletar comentários reais de torcedores de Palmeiras e Internacional e classificá-los por polaridade de sentimento — foi alcançado em pipeline completo: o coletor em .NET 10 extraiu 3.008 comentários válidos e a classificação evoluiu de baselines lineares locais até decisão estruturada com probabilidades no Jev. Na Unidade 4, os dois prompts foram executados nos 100 itens; o Prompt 2 acertou 95, mas o reconhecimento de neutros permanece limitado a 4 de 8 exemplos.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="qa-num">Questão 2 · Comparação de Técnicas</span>
+          <h3>Quais técnicas apresentaram resultados mais adequados ao problema investigado?</h3>
+          <p>
+            Cada tarefa teve um vencedor distinto conforme sua natureza: na <strong>busca com termos específicos</strong> (ex.: <em>"Lito"</em>), <strong>TF-IDF e BoW</strong> evitaram falsos positivos semânticos como <em>"Tu vai cair"</em> do BERTimbau; na <strong>organização vetorial sem supervisão</strong>, <strong>BERTimbau</strong> obteve o maior Silhouette (<code>0,1891</code> vs. <code>0,0099</code> no TF-IDF); e na <strong>classificação de sentimento com poucos rótulos</strong>, o <strong>Jev</strong> superou BoW/TF-IDF em F1 Macro (<code>0,597</code> vs. <code>0,460</code>/<code>0,445</code>).
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="qa-num">Questão 3 · Papel de LLMs e Técnicas Avançadas</span>
+          <h3>As técnicas avançadas e os LLMs trouxeram melhorias ou novas possibilidades?</h3>
+          <p>
+            Nesta amostra, a contextualização elevou o F1 Macro de <code>0,4972</code> para <code>0,8623</code>, com ganhos principalmente em neutros e na redução de previsões negativas indevidas. As <strong>saídas estruturadas via <code>Choice</code></strong> permitiram auditar as 200 previsões e suas confianças. A confiança média nos acertos/erros foi de <code>92,5% / 51,3%</code> no Prompt 1 e <code>90,9% / 57,0%</code> no Prompt 2. Confiança não equivale a correção: o Prompt 2 classificou como positivo, com 100,0% de confiança, o comentário “Não teve como não chorar com essa fala do Lito 😢😢😢😢....”, rotulado como neutro.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="qa-num">Questão 4 · Limitações Técnicas e Metodológicas</span>
+          <h3>Quais são as principais limitações técnicas e metodológicas?</h3>
+          <p>
+            Destacam-se: (1) <strong>amostra pequena e desbalanceada</strong> (100 itens: 86 positivos, 8 neutros, 6 negativos; 94 do Palmeiras e 6 do Internacional); (2) <strong>rotulagem prévia assistida por IA</strong>, sem revisão humana adicional nesta execução; (3) instruções de domínio elaboradas a partir de fenômenos observados na própria amostra, sem conjunto de teste independente nem repetições para medir variabilidade; (4) ambiguidade em ironia, choro solidário e comentários mistos; e (5) dependência de chave externa (<code>TYPESAFE_API_KEY</code>), rede e créditos de API. Assim, os ganhos observados não constituem estimativa de desempenho em novos comentários.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="qa-num">Questão 5 · Verificação de Qualidade</span>
+          <h3>Como a qualidade dos resultados foi verificada?</h3>
+          <p>
+            Evitou-se usar apenas acurácia global: o baseline majoritário de 86% supera os 85% do Prompt 1, enquanto o Prompt 2 alcança 95%. Empregaram-se <strong>Precisão, Recall e F1 por classe, F1 Macro e Matrizes de Confusão 3×3</strong>. As métricas e confianças foram recalculadas a partir do CSV e conferidas com o JavaScript; IDs, textos e rótulos foram comparados com a amostra original. A auditoria das 14 divergências inclui o ganho em <em>“Lito é foda 😭😭😭”</em> e a piora em <em>“Que emoção 💚”</em>. Nas Unidades 2–3, também foram usadas validação cruzada estratificada nos modelos supervisionados e inspeção dos rankings top-3/top-5 de busca.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="qa-num">Questão 6 · Trabalhos Futuros</span>
+          <h3>Quais aprimoramentos poderiam ser realizados futuramente?</h3>
+          <p>
+            (1) Ampliar e balancear a amostra anotada por múltiplos avaliadores humanos independentes (com coeficiente Kappa), equilibrando clubes e classes; (2) implementar a interface <code>ISentimentAnalyzer</code> já prevista na API .NET 10 conectando-a ao Jev com fila de revisão para confiança &lt; 0,60; (3) combinar <strong>busca híbrida TF-IDF + BERTimbau</strong> (<em>Reciprocal Rank Fusion</em>); e (4) evoluir para <strong>análise de sentimento baseada em aspectos/entidades (ABSA)</strong>, separando elogio ao time de crítica à diretoria na mesma mensagem.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7 & 8. CONCLUSÕES, REFERÊNCIAS E FICHA TÉCNICA -->
+    <section id="conclusoes" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Seções 7 e 8 do Pôster</span>
+          <h2 class="section-title">Conclusões, Informações Técnicas e Declaração de Uso de IA</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Conclusões e Estágio Atual do Projeto</h3>
+          <p>
+            O projeto <strong>FutebolSentimentos</strong> consolidou um ecossistema ponta a ponta — da engenharia de coleta no YouTube em .NET 10/PostgreSQL à experimentação comparativa entre PLN clássico, embeddings contextuais e decisão estruturada com LLMs.
+          </p>
+          <p>
+            Os resultados das Unidades 2–3 indicam a utilidade de ancoragem lexical em buscas por nomes próprios e de avaliação por classe na classificação estruturada. Na Unidade 4, <strong>o Prompt 2 superou o Prompt 1 nesta amostra</strong>: acurácia de <strong>95,0% contra 85,0%</strong> e F1 Macro de <strong>0,8623 contra 0,4972</strong>. O F1 de neutro passou de <strong>0,0000 para 0,6154</strong> e o de negativo de <strong>0,5455 para 1,0000</strong>. A concordância P1×P2 foi de <strong>86,0%</strong>, com 11 divergências favoráveis ao P2, uma favorável ao P1 e duas sem acerto de nenhum deles. O Prompt 2 ainda errou metade dos neutros; o pequeno número de negativos, a rotulagem assistida por IA e o desenho das instruções a partir da própria amostra exigem validação independente. A conclusão é <strong>exploratória</strong>, sem garantia de generalização.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Ficha Técnica, Modelos e Declaração de Uso de IA Generativa</h3>
+          <ul class="clean-list">
+            <li><strong>Coleta e Persistência:</strong> C# / .NET 10, ASP.NET Core, EF Core, PostgreSQL 16, Docker, YouTube Data API v3.</li>
+            <li><strong>Pipeline PLN e Avaliação (Colab / Python):</strong> <code>scikit-learn</code> (CountVectorizer, TfidfVectorizer, LogisticRegression, KMeans, TruncatedSVD), <code>gensim</code> (Word2Vec), <code>spacy</code> (<code>pt_core_news_sm</code> + PhraseMatcher), <code>nltk</code>, <code>transformers</code> / <code>torch</code> (<code>neuralmind/bert-base-portuguese-cased</code>).</li>
+            <li><strong>Modelo de Decisão Estruturada (API):</strong> <strong>Jev</strong> via <code>typesafe-sdk</code> (primitiva <code>Choice</code>, versão retornada nas 200 previsões: <code>jev-1.14.0</code>; acesso autenticado via Colab Secrets <code>TYPESAFE_API_KEY</code>). Exportação registrada em <code>2026-12-11 00:10</code>, conforme o relógio do ambiente Colab, sem fuso informado.</li>
+            <li><strong>Declaração de Uso de IA Generativa (Item 5 do Edital):</strong> Foram utilizados <em>OpenAI ChatGPT</em> e <em>Google Antigravity (Gemini)</em> como apoio na estruturação de código do notebook, revisão textual, planejamento metodológico e construção desta página HTML/CSS/JS, além do serviço <em>TypeSafe Jev</em> como objeto central do experimento de classificação estruturada (e apoio prévio na triagem da amostra da Unidade 3). Todos os artefatos, métricas e interpretações foram conferidos pelos autores.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="poster-footer">
+      <p>
+        <strong>FutebolSentimentos</strong> · Lucas Elias Parisotto &amp; Augusto Klug de Abreu · Universidade Regional de Blumenau (FURB) — Mostra Virtual de PLN (2026/2)
+      </p>
+    </footer>
+  </main>
+
+  <script src="data/resultados_experimento_u4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
